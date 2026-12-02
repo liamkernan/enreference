@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>New York — Enrefrence</title>
+  <title>New York — EN Reference</title>
   <meta name="description" content="Where + when: what's on in New York this month.">
   <meta name="theme-color" content="#1B31CC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
 </head>
 <body>
   <header class="masthead">
-    <a class="logo" href="index.html" data-spin data-wipe="Enrefrence">Enrefrence</a>
+    <a class="logo" href="index.html" data-spin data-wipe="EN Reference">EN Reference</a>
     <p class="meta">An open cultural index<br>Issue 002<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
   </header>
 
@@ -49,62 +49,86 @@
       <p class="sub">Where + when<span class="sep">|</span>What's on, Oct–Nov 2026</p>
     </header>
 
-    <section class="section">
-      <div class="toolbar">
-        <div class="chips" data-filter="new-york-list" role="group" aria-label="Filter listings">
-          <button class="chip" type="button" data-tag="all" aria-pressed="true">all</button>
-          <button class="chip" type="button" data-tag="music" aria-pressed="false">music</button>
-          <button class="chip" type="button" data-tag="film" aria-pressed="false">film</button>
-          <button class="chip" type="button" data-tag="art" aria-pressed="false">art</button>
-          <button class="chip" type="button" data-tag="books" aria-pressed="false">books</button>
+    <div class="city-guide" data-city-guide>
+      <nav class="city-tabs" aria-label="City guide">
+        <a class="chip" id="events-tab" href="#events">Events</a>
+        <a class="chip" id="restaurants-tab" href="#restaurants">Restaurants</a>
+      </nav>
+
+      <section class="section city-panel" id="events" aria-label="Events">
+        <div class="toolbar">
+          <div class="chips" data-filter="new-york-list" role="group" aria-label="Filter listings">
+            <button class="chip" type="button" data-tag="all" aria-pressed="true">all</button>
+            <button class="chip" type="button" data-tag="music" aria-pressed="false">music</button>
+            <button class="chip" type="button" data-tag="film" aria-pressed="false">film</button>
+            <button class="chip" type="button" data-tag="art" aria-pressed="false">art</button>
+            <button class="chip" type="button" data-tag="books" aria-pressed="false">books</button>
+          </div>
+          <span class="count" data-count="new-york-list">07 listings</span>
         </div>
-        <span class="count" data-count="new-york-list">07 listings</span>
-      </div>
-      <ol class="listings" id="new-york-list">
-        <li class="listing" data-tag="music">
-          <time datetime="2026-10-23">Oct 23</time>
-          <span>Record fair, forty dealers</span>
-          <span class="where">Greenpoint</span>
-          <span class="tag">music</span>
-        </li>
-        <li class="listing" data-tag="books">
-          <time datetime="2026-10-24">Oct 24</time>
-          <span>Reading: new poetry</span>
-          <span class="where">West Village</span>
-          <span class="tag">books</span>
-        </li>
-        <li class="listing" data-tag="film">
-          <time datetime="2026-10-29">Oct 29</time>
-          <span>35mm print: Chungking Express</span>
-          <span class="where">Lower East Side</span>
-          <span class="tag">film</span>
-        </li>
-        <li class="listing" data-tag="art">
-          <time datetime="2026-10-31">Oct 31</time>
-          <span>Open studios</span>
-          <span class="where">Bushwick</span>
-          <span class="tag">art</span>
-        </li>
-        <li class="listing" data-tag="music">
-          <time datetime="2026-11-04">Nov 04</time>
-          <span>Late set, solo piano</span>
-          <span class="where">Harlem</span>
-          <span class="tag">music</span>
-        </li>
-        <li class="listing" data-tag="books">
-          <time datetime="2026-11-07">Nov 07</time>
-          <span>Photo book launch</span>
-          <span class="where">Tribeca</span>
-          <span class="tag">books</span>
-        </li>
-        <li class="listing" data-tag="art">
-          <time datetime="2026-11-12">Nov 12</time>
-          <span>Retrospective opening</span>
-          <span class="where">Chelsea</span>
-          <span class="tag">art</span>
-        </li>
-      </ol>
-    </section>
+        <ol class="listings" id="new-york-list">
+          <li class="listing" data-tag="music">
+            <time datetime="2026-10-23">Oct 23</time>
+            <span>Record fair, forty dealers</span>
+            <span class="where">Greenpoint</span>
+            <span class="tag">music</span>
+          </li>
+          <li class="listing" data-tag="books">
+            <time datetime="2026-10-24">Oct 24</time>
+            <span>Reading: new poetry</span>
+            <span class="where">West Village</span>
+            <span class="tag">books</span>
+          </li>
+          <li class="listing" data-tag="film">
+            <time datetime="2026-10-29">Oct 29</time>
+            <span>35mm print: Chungking Express</span>
+            <span class="where">Lower East Side</span>
+            <span class="tag">film</span>
+          </li>
+          <li class="listing" data-tag="art">
+            <time datetime="2026-10-31">Oct 31</time>
+            <span>Open studios</span>
+            <span class="where">Bushwick</span>
+            <span class="tag">art</span>
+          </li>
+          <li class="listing" data-tag="music">
+            <time datetime="2026-11-04">Nov 04</time>
+            <span>Late set, solo piano</span>
+            <span class="where">Harlem</span>
+            <span class="tag">music</span>
+          </li>
+          <li class="listing" data-tag="books">
+            <time datetime="2026-11-07">Nov 07</time>
+            <span>Photo book launch</span>
+            <span class="where">Tribeca</span>
+            <span class="tag">books</span>
+          </li>
+          <li class="listing" data-tag="art">
+            <time datetime="2026-11-12">Nov 12</time>
+            <span>Retrospective opening</span>
+            <span class="where">Chelsea</span>
+            <span class="tag">art</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section city-panel" id="restaurants" aria-labelledby="restaurants-title">
+        <h2 class="sub" id="restaurants-title">Restaurants</h2>
+        <p class="restaurant-note">Sample listings for the upcoming dining guide.</p>
+        <ul class="restaurant-list">
+          <li class="restaurant">
+            <h3>Neighborhood bistro</h3>
+            <p>Lower East Side</p>
+            <p>Dinner</p>
+          </li>
+          <li class="restaurant">
+            <h3>Bakery and coffee</h3>
+            <p>Greenpoint</p>
+            <p>Daytime</p>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -123,7 +147,7 @@
       </ul>
     </div>
     <div class="footer-base">
-      <span>&copy; 2026 Enrefrence</span>
+      <span>&copy; 2026 EN Reference</span>
       <a class="u" href="about.html">About</a>
     </div>
   </footer>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Play — Enrefrence</title>
-  <meta name="description" content="Four games, every issue: Frame of reference, Needle drop, Where + when and Final frame.">
+  <title>Play — EN Reference</title>
+  <meta name="description" content="Four daily games: Frame of reference, Needle drop, Where + when and Final frame.">
   <meta name="theme-color" content="#1B31CC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,10 +22,12 @@
     } catch {}
   </script>
   <script src="site.js" defer></script>
+  <script src="games/catalog.js" defer></script>
+  <script src="games/play.js" defer></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="logo" href="index.html" data-spin data-wipe="Enrefrence">Enrefrence</a>
+    <a class="logo" href="index.html" data-spin data-wipe="EN Reference">EN Reference</a>
     <p class="meta">An open cultural index<br>Issue 002<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
   </header>
 
@@ -42,46 +44,103 @@
   </nav>
 
   <main>
-    <header class="page-head">
+    <header class="page-head play-head">
       <div class="page-head-row">
         <h1 class="title">Play</h1>
+        <time class="play-date" data-play-date></time>
       </div>
-      <p class="sub">Iss. 002<span class="sep">|</span>Four games, every issue</p>
+      <p class="sub">Daily games</p>
+      <nav class="play-nav" aria-label="Daily games">
+        <a class="chip" href="#frame">Frame of reference</a>
+        <a class="chip" href="#needle">Needle drop</a>
+        <a class="chip" href="#where">Where + when</a>
+        <a class="chip" href="#final">Final frame</a>
+      </nav>
+      <p class="play-reset">New challenges at midnight Eastern.</p>
+      <noscript><p class="play-reset">Enable JavaScript to play the daily games.</p></noscript>
+      <p class="play-reset" data-play-error role="alert" hidden>Today’s puzzles couldn’t load. Reload the page to try again.</p>
     </header>
 
-    <section class="section">
-      <p class="dek">Every issue comes with four games built from its subject. They're still in the workshop. Here's how each one plays.</p>
-      <ul class="games">
-        <li class="game" id="frame">
-          <div class="demo demo-frame" aria-hidden="true"><img src="images/cohen.jpg" alt="" width="376" height="376"><span class="viewfinder"></span><span class="ticker"><span style="--n: 0">Frame 1/5</span><span style="--n: 1">Frame 2/5</span><span style="--n: 2">Frame 3/5</span><span style="--n: 3">Frame 4/5</span><span style="--n: 4">✓ Leonard Cohen</span></span></div>
-          <h2 class="game-name"><span>01</span>Frame of reference</h2>
-          <p class="game-hook">Name it from a detail.</p>
-          <ol class="rules"><li>Starts tight on a detail</li><li>Every miss pulls back</li><li>Five frames to name it</li></ol>
-          <span class="status">Coming soon</span>
-        </li>
-        <li class="game" id="needle">
-          <div class="demo demo-needle" aria-hidden="true"><span class="record"></span><span class="sheen"></span><span class="arm"></span><span class="clip"><span></span></span><span class="ticker"><span style="--n: 0">Drop 1 · 0:01</span><span style="--n: 1">Drop 2 · 0:02</span><span style="--n: 2">Drop 3 · 0:04</span><span style="--n: 3">Drop 4 · 0:07</span><span style="--n: 4">✓ Ten New Songs</span></span></div>
-          <h2 class="game-name"><span>02</span>Needle drop</h2>
-          <p class="game-hook">Name the record.</p>
-          <ol class="rules"><li>The needle lands mid-song</li><li>1, 2, 4, 7, 11, 16 seconds</li><li>Six drops to name the record</li></ol>
-          <span class="status">Coming soon</span>
-        </li>
-        <li class="game" id="where">
-          <div class="demo demo-where" aria-hidden="true"><span class="cross-x"></span><span class="cross-y"></span><span class="ripple"></span><span class="pin"></span><span class="year"><span class="year-thumb"></span></span><span class="ticker"><span style="--n: 0">Clue: cabin, zendo, snow</span><span style="--n: 1">Pin: San Gabriel Mtns</span><span style="--n: 2">Year: 1994</span><span style="--n: 3">0 km off · 0 yrs off</span><span style="--n: 4">✓ Mt. Baldy, 1994</span></span></div>
-          <h2 class="game-name"><span>03</span>Where + when</h2>
-          <p class="game-hook">Pin it. Date it.</p>
-          <ol class="rules"><li>One photograph or clue</li><li>Drop a pin, slide to the year</li><li>Up to 5,000 points</li></ol>
-          <span class="status">Coming soon</span>
-        </li>
-        <li class="game" id="final">
-          <div class="demo demo-final" aria-hidden="true"><span class="scene"><span class="sun"></span><span class="ground"><span class="road"></span></span></span><span class="fin">Fin.</span><span class="ticker"><span style="--n: 0">The last shot of a film</span><span style="--n: 1">Guess 1 of 3</span><span style="--n: 2">Hint: the decade</span><span style="--n: 3">Hint: the director</span><span style="--n: 4">Fin.</span></span></div>
-          <h2 class="game-name"><span>04</span>Final frame</h2>
-          <p class="game-hook">Name the film from its last shot.</p>
-          <ol class="rules"><li>One film's final shot</li><li>A hint after every miss</li><li>Three guesses</li></ol>
-          <span class="status">Coming soon</span>
-        </li>
-      </ul>
-    </section>
+    <div class="games" data-daily-games hidden>
+      <section class="game" id="frame" aria-labelledby="frame-title">
+        <header class="game-heading">
+          <h2 id="frame-title">Frame of reference</h2>
+          <p>Identify the image in five steps. Each miss reveals more of the frame.</p>
+        </header>
+        <div class="game-image game-image-crop">
+          <img alt="">
+          <p class="game-image-text" hidden></p>
+        </div>
+        <div data-guess></div>
+      </section>
+
+      <section class="game" id="needle" aria-labelledby="needle-title">
+        <header class="game-heading">
+          <h2 id="needle-title">Needle drop</h2>
+          <p>Name the piece. Each miss gives you a longer listen.</p>
+        </header>
+        <div class="game-audio">
+          <div class="game-vinyl" aria-hidden="true"></div>
+          <div class="game-audio-controls">
+            <button class="game-action" type="button" data-clip>Play clip</button>
+            <p data-audio-status role="status"></p>
+            <audio preload="none"></audio>
+          </div>
+        </div>
+        <div data-guess></div>
+      </section>
+
+      <section class="game" id="where" aria-labelledby="where-title">
+        <header class="game-heading">
+          <h2 id="where-title">Where + when</h2>
+          <p>Place a pin and choose a year for up to 5,000 points.</p>
+        </header>
+        <p class="game-clue" data-map-clue></p>
+        <form class="game-form" data-map-form>
+          <div class="game-map" data-map tabindex="0" role="group" aria-label="World map" aria-describedby="map-help">
+            <img src="games/world.svg" alt="" width="720" height="360" draggable="false">
+            <span class="map-pin map-guess" data-map-pin hidden></span>
+            <span class="map-pin map-answer" data-map-answer hidden></span>
+          </div>
+          <p id="map-help" class="game-help">Tap the map to place a pin, or focus it and use the arrow keys. Hold Shift for larger steps.</p>
+          <p class="game-help" data-map-position></p>
+          <div class="game-year">
+            <label for="map-year">Year <output for="map-year" data-year></output></label>
+            <input id="map-year" type="range" min="1850" max="2026" value="1938">
+          </div>
+          <button class="game-action" type="submit">Lock in guess</button>
+        </form>
+        <div class="game-result" data-map-result role="status"></div>
+      </section>
+
+      <section class="game" id="final" aria-labelledby="final-title">
+        <header class="game-heading">
+          <h2 id="final-title">Final frame</h2>
+          <p>Name the film from a frame in its final scene. Three guesses, with two hints along the way.</p>
+        </header>
+        <div class="game-image game-image-final">
+          <img alt="">
+          <p class="game-image-text" hidden></p>
+        </div>
+        <div data-guess></div>
+      </section>
+    </div>
+
+    <template id="guess-template">
+      <p class="game-step" data-step></p>
+      <p class="game-clue" data-hint hidden></p>
+      <form class="game-form" data-guess-form>
+        <label>Your guess
+          <input type="text" name="guess" maxlength="100" autocomplete="off" required>
+        </label>
+        <div class="game-buttons">
+          <button class="game-action" type="submit">Submit guess</button>
+          <button class="game-action game-secondary" type="button" data-pass>Skip clue</button>
+        </div>
+      </form>
+      <ol class="game-guesses" aria-label="Previous guesses" data-guesses hidden></ol>
+      <div class="game-result" data-result role="status"></div>
+    </template>
 
     <section class="section warmup" data-roulette>
       <h2 class="sub">Warm-up<span class="sep">|</span>Reference roulette</h2>
@@ -128,7 +187,7 @@
       </ul>
     </div>
     <div class="footer-base">
-      <span>&copy; 2026 Enrefrence</span>
+      <span>&copy; 2026 EN Reference</span>
       <a class="u" href="about.html">About</a>
     </div>
   </footer>

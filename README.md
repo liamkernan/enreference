@@ -1,4 +1,4 @@
-# Enrefrence
+# EN Reference
 
 Static cultural index built with HTML, CSS, and JavaScript.
 
@@ -9,7 +9,7 @@ The public repository is https://github.com/liamkernan/enreference.
 The initial hosting address is https://liamkernan.github.io/enreference/.
 Push changes to `main` to publish an update. No paid hosting or services are used.
 
-The build packages only HTML pages, `styles.css`, `site.js`, and `images/`.
+The build packages the HTML pages, `styles.css`, `site.js`, `images/`, and `games/`.
 Local settings, old drafts, environment files, and build output are ignored.
 
 ## Local preview
@@ -46,7 +46,30 @@ complete verification at https://github.com/settings/pages_verified_domains/enre
 
 DNS instructions: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 
-## Existing functionality
+## Daily games
 
-Newsletter signups are demonstrations and do not send or save email addresses.
-Games and merchandise marked coming soon remain placeholders.
+Play picks the same edition for every visitor using the calendar date in
+America/New_York. It advances at midnight Eastern, and a page left open refreshes
+its games automatically. Guesses and scores stay in that browser.
+
+Edit `games/catalog.js` to add puzzles. The lists rotate in order from `epoch`.
+Append entries to expand the rotation, or use `dates` to pin particular puzzles
+to an editorial date. Any omitted game falls back to its rotation.
+
+```js
+"dates": {
+  "2026-12-15": { "frame": "cohen-baldy", "needle": "fur-elise" }
+}
+```
+
+Give each puzzle a unique ID within its game. Keep the existing IDs and order for
+an edition already in play, or pin it in `dates` before changing the pool.
+Place audio in `games/media/` and provide at least 16 seconds of playable audio.
+The starter audio is synthesized from public-domain Mutopia scores. The map
+uses public-domain Natural Earth data. Image and film clues credit their source
+after the answer and fall back to a text description if an image is unavailable.
+Run `python3 scripts/build.py` to validate the catalog and build the Pages artifact.
+
+Restaurant cards on both city pages are sample entries. The Cohen feature shows
+the reusable `artifact-timeline` markup for future articles. Newsletter signups
+and merchandise checkout remain demonstrations.

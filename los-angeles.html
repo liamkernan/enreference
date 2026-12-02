@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Los Angeles — Enrefrence</title>
+  <title>Los Angeles — EN Reference</title>
   <meta name="description" content="Where + when: what's on in Los Angeles this month.">
   <meta name="theme-color" content="#1B31CC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
 </head>
 <body>
   <header class="masthead">
-    <a class="logo" href="index.html" data-spin data-wipe="Enrefrence">Enrefrence</a>
+    <a class="logo" href="index.html" data-spin data-wipe="EN Reference">EN Reference</a>
     <p class="meta">An open cultural index<br>Issue 002<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
   </header>
 
@@ -49,62 +49,86 @@
       <p class="sub">Where + when<span class="sep">|</span>What's on, Oct–Nov 2026</p>
     </header>
 
-    <section class="section">
-      <div class="toolbar">
-        <div class="chips" data-filter="los-angeles-list" role="group" aria-label="Filter listings">
-          <button class="chip" type="button" data-tag="all" aria-pressed="true">all</button>
-          <button class="chip" type="button" data-tag="music" aria-pressed="false">music</button>
-          <button class="chip" type="button" data-tag="film" aria-pressed="false">film</button>
-          <button class="chip" type="button" data-tag="art" aria-pressed="false">art</button>
-          <button class="chip" type="button" data-tag="books" aria-pressed="false">books</button>
+    <div class="city-guide" data-city-guide>
+      <nav class="city-tabs" aria-label="City guide">
+        <a class="chip" id="events-tab" href="#events">Events</a>
+        <a class="chip" id="restaurants-tab" href="#restaurants">Restaurants</a>
+      </nav>
+
+      <section class="section city-panel" id="events" aria-label="Events">
+        <div class="toolbar">
+          <div class="chips" data-filter="los-angeles-list" role="group" aria-label="Filter listings">
+            <button class="chip" type="button" data-tag="all" aria-pressed="true">all</button>
+            <button class="chip" type="button" data-tag="music" aria-pressed="false">music</button>
+            <button class="chip" type="button" data-tag="film" aria-pressed="false">film</button>
+            <button class="chip" type="button" data-tag="art" aria-pressed="false">art</button>
+            <button class="chip" type="button" data-tag="books" aria-pressed="false">books</button>
+          </div>
+          <span class="count" data-count="los-angeles-list">07 listings</span>
         </div>
-        <span class="count" data-count="los-angeles-list">07 listings</span>
-      </div>
-      <ol class="listings" id="los-angeles-list">
-        <li class="listing" data-tag="music">
-          <time datetime="2026-10-23">Oct 23</time>
-          <span>Listening night: Ten New Songs, front to back</span>
-          <span class="where">Echo Park</span>
-          <span class="tag">music</span>
-        </li>
-        <li class="listing" data-tag="art">
-          <time datetime="2026-10-24">Oct 24</time>
-          <span>Open studios, thirty artists</span>
-          <span class="where">Frogtown</span>
-          <span class="tag">art</span>
-        </li>
-        <li class="listing" data-tag="film">
-          <time datetime="2026-10-29">Oct 29</time>
-          <span>Midnight screening: Paris, Texas</span>
-          <span class="where">Los Feliz</span>
-          <span class="tag">film</span>
-        </li>
-        <li class="listing" data-tag="books">
-          <time datetime="2026-10-31">Oct 31</time>
-          <span>Zine and small-press fair</span>
-          <span class="where">Chinatown</span>
-          <span class="tag">books</span>
-        </li>
-        <li class="listing" data-tag="music">
-          <time datetime="2026-11-04">Nov 04</time>
-          <span>Ambient set at sunset</span>
-          <span class="where">Venice</span>
-          <span class="tag">music</span>
-        </li>
-        <li class="listing" data-tag="art">
-          <time datetime="2026-11-07">Nov 07</time>
-          <span>Group show opening</span>
-          <span class="where">Downtown</span>
-          <span class="tag">art</span>
-        </li>
-        <li class="listing" data-tag="film">
-          <time datetime="2026-11-12">Nov 12</time>
-          <span>Double feature: Agnès Varda</span>
-          <span class="where">Silver Lake</span>
-          <span class="tag">film</span>
-        </li>
-      </ol>
-    </section>
+        <ol class="listings" id="los-angeles-list">
+          <li class="listing" data-tag="music">
+            <time datetime="2026-10-23">Oct 23</time>
+            <span>Listening night: Ten New Songs, front to back</span>
+            <span class="where">Echo Park</span>
+            <span class="tag">music</span>
+          </li>
+          <li class="listing" data-tag="art">
+            <time datetime="2026-10-24">Oct 24</time>
+            <span>Open studios, thirty artists</span>
+            <span class="where">Frogtown</span>
+            <span class="tag">art</span>
+          </li>
+          <li class="listing" data-tag="film">
+            <time datetime="2026-10-29">Oct 29</time>
+            <span>Midnight screening: Paris, Texas</span>
+            <span class="where">Los Feliz</span>
+            <span class="tag">film</span>
+          </li>
+          <li class="listing" data-tag="books">
+            <time datetime="2026-10-31">Oct 31</time>
+            <span>Zine and small-press fair</span>
+            <span class="where">Chinatown</span>
+            <span class="tag">books</span>
+          </li>
+          <li class="listing" data-tag="music">
+            <time datetime="2026-11-04">Nov 04</time>
+            <span>Ambient set at sunset</span>
+            <span class="where">Venice</span>
+            <span class="tag">music</span>
+          </li>
+          <li class="listing" data-tag="art">
+            <time datetime="2026-11-07">Nov 07</time>
+            <span>Group show opening</span>
+            <span class="where">Downtown</span>
+            <span class="tag">art</span>
+          </li>
+          <li class="listing" data-tag="film">
+            <time datetime="2026-11-12">Nov 12</time>
+            <span>Double feature: Agnès Varda</span>
+            <span class="where">Silver Lake</span>
+            <span class="tag">film</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section city-panel" id="restaurants" aria-labelledby="restaurants-title">
+        <h2 class="sub" id="restaurants-title">Restaurants</h2>
+        <p class="restaurant-note">Sample listings for the upcoming dining guide.</p>
+        <ul class="restaurant-list">
+          <li class="restaurant">
+            <h3>Neighborhood counter</h3>
+            <p>Echo Park</p>
+            <p>Lunch</p>
+          </li>
+          <li class="restaurant">
+            <h3>Late-night kitchen</h3>
+            <p>Koreatown</p>
+            <p>Dinner</p>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -123,7 +147,7 @@
       </ul>
     </div>
     <div class="footer-base">
-      <span>&copy; 2026 Enrefrence</span>
+      <span>&copy; 2026 EN Reference</span>
       <a class="u" href="about.html">About</a>
     </div>
   </footer>

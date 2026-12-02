@@ -1,4 +1,4 @@
-// Enrefrence — small interactions. Every page still works as plain links and text without this file.
+// EN Reference — small interactions. Every page still works as plain links and text without this file.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -14,7 +14,8 @@ for (const logo of $$("[data-spin]")) {
     letter.className = "ch";
     letter.style.setProperty("--i", i);
     letter.setAttribute("aria-hidden", "true");
-    letter.innerHTML = `${ch}<span class="kick"><span class="cube">${`<span class="face">${ch}</span>`.repeat(4)}</span></span>`;
+    if (ch === " ") letter.classList.add("ch-space");
+    else letter.innerHTML = `${ch}<span class="kick"><span class="cube">${`<span class="face">${ch}</span>`.repeat(4)}</span></span>`;
     return letter;
   }));
 
@@ -166,6 +167,53 @@ for (const form of $$("[data-signup]")) {
    Toggle groups — city filters ([data-filter]) and the archive view switch ([data-view-for])
    -------------------------------------------------------------------------- */
 const press = (group, btn) => $$("button", group).forEach((b) => b.setAttribute("aria-pressed", b === btn));
+
+for (const guide of $$("[data-city-guide]")) {
+  const navigation = guide.querySelector(".city-tabs");
+  const tabs = $$("a", navigation);
+  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  navigation.setAttribute("role", "tablist");
+
+  const show = () => {
+    const active = tabs.find((tab) => tab.hash === location.hash) ?? tabs[0];
+    tabs.forEach((tab, index) => {
+      const selected = tab === active;
+      tab.setAttribute("aria-selected", selected);
+      tab.tabIndex = selected ? 0 : -1;
+      panels[index].hidden = !selected;
+    });
+  };
+
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.removeAttribute("aria-label");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== tab.hash) {
+        try { history.pushState(null, "", tab.hash); }
+        catch { location.hash = tab.hash; }
+      }
+      show();
+    });
+    tab.addEventListener("keydown", (event) => {
+      const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      target.focus();
+      target.click();
+    });
+  });
+  addEventListener("hashchange", show);
+  addEventListener("popstate", show);
+  show();
+}
 
 for (const group of $$("[data-filter]")) {
   const list = document.getElementById(group.dataset.filter);
