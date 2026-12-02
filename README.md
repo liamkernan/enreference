@@ -1,4 +1,4 @@
-# EN Reference
+# ENreference
 
 Static cultural index built with HTML, CSS, and JavaScript.
 
@@ -48,9 +48,10 @@ DNS instructions: https://docs.github.com/en/pages/configuring-a-custom-domain-f
 
 ## Daily games
 
-Play picks the same edition for every visitor using the calendar date in
-America/New_York. It advances at midnight Eastern, and a page left open refreshes
-its games automatically. Guesses and scores stay in that browser.
+The Games hub at `play.html` links to standalone pages for each game.
+Daily games pick the same edition for every visitor using the calendar date in
+America/New_York. They advance at midnight Eastern, including on a game page
+left open. Guesses and scores stay in that browser.
 
 Edit `games/catalog.js` to add puzzles. The lists rotate in order from `epoch`.
 Append entries to expand the rotation, or use `dates` to pin particular puzzles

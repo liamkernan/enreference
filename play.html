@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Play — EN Reference</title>
+  <title>Games — ENreference</title>
   <meta name="description" content="Four daily games: Frame of reference, Needle drop, Where + when and Final frame.">
   <meta name="theme-color" content="#1B31CC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,12 +22,10 @@
     } catch {}
   </script>
   <script src="site.js" defer></script>
-  <script src="games/catalog.js" defer></script>
-  <script src="games/play.js" defer></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="logo" href="index.html" data-spin data-wipe="EN Reference">EN Reference</a>
+    <a class="logo" href="index.html" data-spin data-wipe="ENreference">ENreference</a>
     <p class="meta">An open cultural index<br>Issue 002<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
   </header>
 
@@ -35,7 +33,7 @@
     <ul class="nav">
       <li><a href="index.html">Index</a></li>
       <li><a href="archive.html">Archive</a></li>
-      <li><a href="play.html" aria-current="page">Play</a></li>
+      <li><a href="play.html" aria-current="page">Games</a></li>
       <li><a href="los-angeles.html">Los Angeles</a></li>
       <li><a href="new-york.html">New York</a></li>
       <li><a href="newsletter.html">Newsletter</a></li>
@@ -44,131 +42,58 @@
   </nav>
 
   <main>
-    <header class="page-head play-head">
-      <div class="page-head-row">
-        <h1 class="title">Play</h1>
-        <time class="play-date" data-play-date></time>
-      </div>
-      <p class="sub">Daily games</p>
-      <nav class="play-nav" aria-label="Daily games">
-        <a class="chip" href="#frame">Frame of reference</a>
-        <a class="chip" href="#needle">Needle drop</a>
-        <a class="chip" href="#where">Where + when</a>
-        <a class="chip" href="#final">Final frame</a>
-      </nav>
-      <p class="play-reset">New challenges at midnight Eastern.</p>
-      <noscript><p class="play-reset">Enable JavaScript to play the daily games.</p></noscript>
-      <p class="play-reset" data-play-error role="alert" hidden>Today’s puzzles couldn’t load. Reload the page to try again.</p>
+    <header class="page-head">
+      <h1 class="title">Games</h1>
+      <p class="sub">New puzzles at midnight Eastern</p>
     </header>
 
-    <div class="games" data-daily-games hidden>
-      <section class="game" id="frame" aria-labelledby="frame-title">
-        <header class="game-heading">
-          <h2 id="frame-title">Frame of reference</h2>
-          <p>Identify the image in five steps. Each miss reveals more of the frame.</p>
-        </header>
-        <div class="game-image game-image-crop">
-          <img alt="">
-          <p class="game-image-text" hidden></p>
-        </div>
-        <div data-guess></div>
-      </section>
-
-      <section class="game" id="needle" aria-labelledby="needle-title">
-        <header class="game-heading">
-          <h2 id="needle-title">Needle drop</h2>
-          <p>Name the piece. Each miss gives you a longer listen.</p>
-        </header>
-        <div class="game-audio">
-          <div class="game-vinyl" aria-hidden="true"></div>
-          <div class="game-audio-controls">
-            <button class="game-action" type="button" data-clip>Play clip</button>
-            <p data-audio-status role="status"></p>
-            <audio preload="none"></audio>
+    <ul class="game-catalog" aria-label="Games" data-game-catalog>
+      <li id="frame">
+        <a class="game-card" href="frame-of-reference.html" data-wipe="Frame of reference">
+          <span class="game-card-cover game-card-frame" aria-hidden="true"></span>
+          <div class="game-card-copy">
+            <h2>Frame of reference</h2>
+            <p>Name the image as the view pulls back.</p>
           </div>
-        </div>
-        <div data-guess></div>
-      </section>
-
-      <section class="game" id="where" aria-labelledby="where-title">
-        <header class="game-heading">
-          <h2 id="where-title">Where + when</h2>
-          <p>Place a pin and choose a year for up to 5,000 points.</p>
-        </header>
-        <p class="game-clue" data-map-clue></p>
-        <form class="game-form" data-map-form>
-          <div class="game-map" data-map tabindex="0" role="group" aria-label="World map" aria-describedby="map-help">
-            <img src="games/world.svg" alt="" width="720" height="360" draggable="false">
-            <span class="map-pin map-guess" data-map-pin hidden></span>
-            <span class="map-pin map-answer" data-map-answer hidden></span>
+        </a>
+      </li>
+      <li id="needle">
+        <a class="game-card" href="needle-drop.html" data-wipe="Needle drop">
+          <span class="game-card-cover game-card-needle" aria-hidden="true"><span class="game-vinyl"></span></span>
+          <div class="game-card-copy">
+            <h2>Needle drop</h2>
+            <p>Name the piece from a short audio clip.</p>
           </div>
-          <p id="map-help" class="game-help">Tap the map to place a pin, or focus it and use the arrow keys. Hold Shift for larger steps.</p>
-          <p class="game-help" data-map-position></p>
-          <div class="game-year">
-            <label for="map-year">Year <output for="map-year" data-year></output></label>
-            <input id="map-year" type="range" min="1850" max="2026" value="1938">
+        </a>
+      </li>
+      <li id="where">
+        <a class="game-card" href="where-and-when.html" data-wipe="Where + when">
+          <span class="game-card-cover game-card-where" aria-hidden="true"><span></span></span>
+          <div class="game-card-copy">
+            <h2>Where + when</h2>
+            <p>Pin the place and date the moment.</p>
           </div>
-          <button class="game-action" type="submit">Lock in guess</button>
-        </form>
-        <div class="game-result" data-map-result role="status"></div>
-      </section>
-
-      <section class="game" id="final" aria-labelledby="final-title">
-        <header class="game-heading">
-          <h2 id="final-title">Final frame</h2>
-          <p>Name the film from a frame in its final scene. Three guesses, with two hints along the way.</p>
-        </header>
-        <div class="game-image game-image-final">
-          <img alt="">
-          <p class="game-image-text" hidden></p>
-        </div>
-        <div data-guess></div>
-      </section>
-    </div>
-
-    <template id="guess-template">
-      <p class="game-step" data-step></p>
-      <p class="game-clue" data-hint hidden></p>
-      <form class="game-form" data-guess-form>
-        <label>Your guess
-          <input type="text" name="guess" maxlength="100" autocomplete="off" required>
-        </label>
-        <div class="game-buttons">
-          <button class="game-action" type="submit">Submit guess</button>
-          <button class="game-action game-secondary" type="button" data-pass>Skip clue</button>
-        </div>
-      </form>
-      <ol class="game-guesses" aria-label="Previous guesses" data-guesses hidden></ol>
-      <div class="game-result" data-result role="status"></div>
-    </template>
-
-    <section class="section warmup" data-roulette>
-      <h2 class="sub">Warm-up<span class="sep">|</span>Reference roulette</h2>
-      <p class="dek">Spin the index. Watch it, read it or put it on tonight.</p>
-      <div class="roulette" style="margin-top: 2em">
-        <div class="slot" aria-live="polite">
-          <div class="slot-meta"><span data-field="type"></span><span data-field="year"></span></div>
-          <p class="slot-title" data-field="title"></p>
-          <p class="slot-by" data-field="by"></p>
-        </div>
-        <button class="spin" type="button">[↻] Spin</button>
-      </div>
-      <ol class="history" hidden aria-label="Your spins"></ol>
-      <ol class="reel" aria-label="Everything on the wheel">
-          <li data-by="Leonard Cohen" data-type="Record" data-year="1967"><b>Songs of Leonard Cohen</b> — Leonard Cohen, 1967</li>
-          <li data-by="Wong Kar-wai" data-type="Film" data-year="1994"><b>Chungking Express</b> — Wong Kar-wai, 1994</li>
-          <li data-by="Joan Didion" data-type="Book" data-year="1979"><b>The White Album</b> — Joan Didion, 1979</li>
-          <li data-by="Alice Coltrane" data-type="Record" data-year="1971"><b>Journey in Satchidananda</b> — Alice Coltrane, 1971</li>
-          <li data-by="Agnès Varda" data-type="Film" data-year="1962"><b>Cléo from 5 to 7</b> — Agnès Varda, 1962</li>
-          <li data-by="Arthur Russell" data-type="Record" data-year="1986"><b>World of Echo</b> — Arthur Russell, 1986</li>
-          <li data-by="Patti Smith" data-type="Book" data-year="2010"><b>Just Kids</b> — Patti Smith, 2010</li>
-          <li data-by="Wim Wenders" data-type="Film" data-year="1984"><b>Paris, Texas</b> — Wim Wenders, 1984</li>
-          <li data-by="Nick Drake" data-type="Record" data-year="1972"><b>Pink Moon</b> — Nick Drake, 1972</li>
-          <li data-by="Maggie Nelson" data-type="Book" data-year="2009"><b>Bluets</b> — Maggie Nelson, 2009</li>
-          <li data-by="Andrei Tarkovsky" data-type="Film" data-year="1979"><b>Stalker</b> — Andrei Tarkovsky, 1979</li>
-          <li data-by="Leonard Cohen" data-type="Book" data-year="2006"><b>Book of Longing</b> — Leonard Cohen, 2006</li>
-      </ol>
-    </section>
+        </a>
+      </li>
+      <li id="final">
+        <a class="game-card" href="final-frame.html" data-wipe="Final frame">
+          <span class="game-card-cover game-card-final" aria-hidden="true"></span>
+          <div class="game-card-copy">
+            <h2>Final frame</h2>
+            <p>Name the film from its closing scene.</p>
+          </div>
+        </a>
+      </li>
+      <li id="roulette">
+        <a class="game-card" href="reference-roulette.html" data-wipe="Reference roulette">
+          <span class="game-card-cover game-card-roulette" aria-hidden="true"><span>↻</span></span>
+          <div class="game-card-copy">
+            <h2>Reference roulette</h2>
+            <p>Spin for a record, film or book.</p>
+          </div>
+        </a>
+      </li>
+    </ul>
   </main>
 
   <footer class="footer">
@@ -187,7 +112,7 @@
       </ul>
     </div>
     <div class="footer-base">
-      <span>&copy; 2026 EN Reference</span>
+      <span>&copy; 2026 ENreference</span>
       <a class="u" href="about.html">About</a>
     </div>
   </footer>

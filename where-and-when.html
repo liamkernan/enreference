@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where + when — ENreference</title>
+  <meta name="description" content="Place a pin and choose a year for up to 5,000 points.">
+  <meta name="theme-color" content="#1B31CC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Finish the page wipe started on the previous page (site.js) before first paint.
+    try {
+      const label = sessionStorage.getItem("wipe");
+      if (label) {
+        sessionStorage.removeItem("wipe");
+        document.documentElement.classList.add("arriving");
+        document.documentElement.style.setProperty("--wipe-label", JSON.stringify(label));
+      }
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
+  <script src="games/catalog.js" defer></script>
+  <script src="games/play.js" defer></script>
+</head>
+<body class="game-body">
+  <header class="masthead game-masthead">
+    <a class="logo" href="index.html" data-spin data-wipe="ENreference">ENreference</a>
+    <a class="chip game-back" href="play.html">All games</a>
+  </header>
+
+  <main class="game-page">
+    <header class="game-heading">
+      <time class="play-date" data-play-date></time>
+      <h1 id="game-title">Where + when</h1>
+      <p>Place a pin and choose a year for up to 5,000 points.</p>
+    </header>
+
+    <noscript><p class="play-reset">Enable JavaScript to play this game.</p></noscript>
+    <p class="play-reset" data-play-error role="alert" hidden>Today’s puzzle couldn’t load. Reload the page to try again.</p>
+
+    <section class="game" id="where" data-daily-game="where" aria-labelledby="game-title" hidden>
+      <p class="game-clue" data-map-clue></p>
+      <form class="game-form" data-map-form>
+        <div class="game-map" data-map tabindex="0" role="group" aria-label="World map" aria-describedby="map-help">
+          <img src="games/world.svg" alt="" width="720" height="360" draggable="false">
+          <span class="map-pin map-guess" data-map-pin hidden></span>
+          <span class="map-pin map-answer" data-map-answer hidden></span>
+        </div>
+        <p id="map-help" class="game-help">Tap the map to place a pin, or focus it and use the arrow keys. Hold Shift for larger steps.</p>
+        <p class="game-help" data-map-position></p>
+        <div class="game-year">
+          <label for="map-year">Year <output for="map-year" data-year></output></label>
+          <input id="map-year" type="range" min="1850" max="2026" value="1938">
+        </div>
+        <button class="game-action" type="submit">Lock in guess</button>
+      </form>
+      <div class="game-result" data-map-result role="status"></div>
+    </section>
+    <p class="play-reset">New challenge at midnight Eastern.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference roulette — ENreference</title>
+  <meta name="description" content="Spin the index for a record, film or book.">
+  <meta name="theme-color" content="#1B31CC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Finish the page wipe started on the previous page (site.js) before first paint.
+    try {
+      const label = sessionStorage.getItem("wipe");
+      if (label) {
+        sessionStorage.removeItem("wipe");
+        document.documentElement.classList.add("arriving");
+        document.documentElement.style.setProperty("--wipe-label", JSON.stringify(label));
+      }
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
+</head>
+<body class="game-body">
+  <header class="masthead game-masthead">
+    <a class="logo" href="index.html" data-spin data-wipe="ENreference">ENreference</a>
+    <a class="chip game-back" href="play.html">All games</a>
+  </header>
+
+  <main class="game-page">
+    <header class="game-heading">
+      <h1 id="game-title">Reference roulette</h1>
+      <p>Spin the index for a record, film or book.</p>
+    </header>
+
+    <section class="game game-roulette" aria-labelledby="game-title" data-roulette>
+      <div class="roulette" hidden>
+        <div class="slot" aria-live="polite">
+          <div class="slot-meta"><span data-field="type"></span><span data-field="year"></span></div>
+          <p class="slot-title" data-field="title"></p>
+          <p class="slot-by" data-field="by"></p>
+        </div>
+        <button class="spin" type="button">[↻] Spin</button>
+      </div>
+      <ol class="history" hidden aria-label="Your spins"></ol>
+      <ol class="reel" aria-label="Everything on the wheel">
+        <li data-by="Leonard Cohen" data-type="Record" data-year="1967"><b>Songs of Leonard Cohen</b> — Leonard Cohen, 1967</li>
+        <li data-by="Wong Kar-wai" data-type="Film" data-year="1994"><b>Chungking Express</b> — Wong Kar-wai, 1994</li>
+        <li data-by="Joan Didion" data-type="Book" data-year="1979"><b>The White Album</b> — Joan Didion, 1979</li>
+        <li data-by="Alice Coltrane" data-type="Record" data-year="1971"><b>Journey in Satchidananda</b> — Alice Coltrane, 1971</li>
+        <li data-by="Agnès Varda" data-type="Film" data-year="1962"><b>Cléo from 5 to 7</b> — Agnès Varda, 1962</li>
+        <li data-by="Arthur Russell" data-type="Record" data-year="1986"><b>World of Echo</b> — Arthur Russell, 1986</li>
+        <li data-by="Patti Smith" data-type="Book" data-year="2010"><b>Just Kids</b> — Patti Smith, 2010</li>
+        <li data-by="Wim Wenders" data-type="Film" data-year="1984"><b>Paris, Texas</b> — Wim Wenders, 1984</li>
+        <li data-by="Nick Drake" data-type="Record" data-year="1972"><b>Pink Moon</b> — Nick Drake, 1972</li>
+        <li data-by="Maggie Nelson" data-type="Book" data-year="2009"><b>Bluets</b> — Maggie Nelson, 2009</li>
+        <li data-by="Andrei Tarkovsky" data-type="Film" data-year="1979"><b>Stalker</b> — Andrei Tarkovsky, 1979</li>
+        <li data-by="Leonard Cohen" data-type="Book" data-year="2006"><b>Book of Longing</b> — Leonard Cohen, 2006</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

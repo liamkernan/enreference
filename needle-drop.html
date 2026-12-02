@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Needle drop — ENreference</title>
+  <meta name="description" content="Name the piece. Each miss gives you a longer listen.">
+  <meta name="theme-color" content="#1B31CC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Finish the page wipe started on the previous page (site.js) before first paint.
+    try {
+      const label = sessionStorage.getItem("wipe");
+      if (label) {
+        sessionStorage.removeItem("wipe");
+        document.documentElement.classList.add("arriving");
+        document.documentElement.style.setProperty("--wipe-label", JSON.stringify(label));
+      }
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
+  <script src="games/catalog.js" defer></script>
+  <script src="games/play.js" defer></script>
+</head>
+<body class="game-body">
+  <header class="masthead game-masthead">
+    <a class="logo" href="index.html" data-spin data-wipe="ENreference">ENreference</a>
+    <a class="chip game-back" href="play.html">All games</a>
+  </header>
+
+  <main class="game-page">
+    <header class="game-heading">
+      <time class="play-date" data-play-date></time>
+      <h1 id="game-title">Needle drop</h1>
+      <p>Name the piece. Each miss gives you a longer listen.</p>
+    </header>
+
+    <noscript><p class="play-reset">Enable JavaScript to play this game.</p></noscript>
+    <p class="play-reset" data-play-error role="alert" hidden>Today’s puzzle couldn’t load. Reload the page to try again.</p>
+
+    <section class="game" id="needle" data-daily-game="needle" aria-labelledby="game-title" hidden>
+      <div class="game-audio">
+        <div class="game-vinyl" aria-hidden="true"></div>
+        <div class="game-audio-controls">
+          <button class="game-action" type="button" data-clip>Play clip</button>
+          <p data-audio-status role="status"></p>
+          <audio preload="none"></audio>
+        </div>
+      </div>
+      <div data-guess></div>
+    </section>
+
+    <template id="guess-template">
+      <p class="game-step" data-step></p>
+      <p class="game-clue" data-hint hidden></p>
+      <form class="game-form" data-guess-form>
+        <label>Your guess
+          <input type="text" name="guess" maxlength="100" autocomplete="off" required>
+        </label>
+        <div class="game-buttons">
+          <button class="game-action" type="submit">Submit guess</button>
+          <button class="game-action game-secondary" type="button" data-pass>Skip clue</button>
+        </div>
+      </form>
+      <ol class="game-guesses" aria-label="Previous guesses" data-guesses hidden></ol>
+      <div class="game-result" data-result role="status"></div>
+    </template>
+    <p class="play-reset">New challenge at midnight Eastern.</p>
+  </main>
+</body>
+</html>

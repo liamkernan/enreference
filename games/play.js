@@ -8,12 +8,12 @@
     timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric",
   });
   const clipSeconds = [1, 2, 4, 7, 11, 16];
-  const gameBoard = document.querySelector("[data-daily-games]");
+  const gameBoard = document.querySelector("[data-daily-game]");
+  const game = gameBoard.dataset.dailyGame;
   const dateLabel = document.querySelector("[data-play-date]");
   const guessTemplate = document.getElementById("guess-template");
   const storagePrefix = "en-reference:play:";
   let activeDay;
-  let save;
   let cleanupAudio;
 
   const dayKey = (date) => {
@@ -24,18 +24,22 @@
   const normalized = (text) => text.normalize("NFKD").toLowerCase()
     .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, "");
 
-  const loadDay = (day) => {
+  const storageKey = () => `${storagePrefix}${activeDay}:${game}`;
+
+  const stateFor = (puzzle, initial) => {
     try {
-      const edition = JSON.parse(localStorage.getItem(storagePrefix + day));
-      return edition && typeof edition === "object" && !Array.isArray(edition) ? edition : {};
+      const state = JSON.parse(localStorage.getItem(storageKey())) ??
+        JSON.parse(localStorage.getItem(storagePrefix + activeDay))?.[game];
+      if (state?.id === puzzle.id) return state;
     } catch {
-      return {};
+      // A fresh game is still available when storage is unavailable.
     }
+    return { id: puzzle.id, ...initial };
   };
 
-  const persist = () => {
+  const persist = (state) => {
     try {
-      localStorage.setItem(storagePrefix + activeDay, JSON.stringify(save));
+      localStorage.setItem(storageKey(), JSON.stringify(state));
     } catch {
       // Private browsing and storage limits still allow play in this tab.
     }
@@ -46,11 +50,6 @@
     const pool = puzzleCatalog.games[game];
     const index = ((elapsed % pool.length) + pool.length) % pool.length;
     return pool.find(({ id }) => id === puzzleCatalog.dates[day]?.[game]) ?? pool[index];
-  };
-
-  const stateFor = (game, puzzle, initial) => {
-    if (save[game]?.id !== puzzle.id) save[game] = { id: puzzle.id, ...initial };
-    return save[game];
   };
 
   const showResult = (element, heading, detail, source) => {
@@ -141,8 +140,7 @@
     };
   }
 
-  function setupGuess(game, puzzle) {
-    const section = document.getElementById(game);
+  function setupGuess(section, puzzle) {
     const fields = section.querySelector("[data-guess]");
     fields.replaceChildren(guessTemplate.content.cloneNode(true));
     const form = fields.querySelector("form");
@@ -155,7 +153,7 @@
     const label = { frame: "Frame", needle: "Drop", final: "Guess" }[game];
     const total = { frame: 5, needle: clipSeconds.length, final: 3 }[game];
     const answers = new Set([puzzle.answer, ...puzzle.aliases].map(normalized));
-    const state = stateFor(game, puzzle, { guesses: [] });
+    const state = stateFor(puzzle, { guesses: [] });
     const updateMedia = game === "needle" ? setupAudio(section, puzzle) : setupImage(section, puzzle, game === "frame");
 
     const render = () => {
@@ -183,7 +181,7 @@
       if (state.won || state.guesses.length >= total) return;
       state.guesses.push(guess);
       state.won = guess !== null && answers.has(normalized(guess));
-      persist();
+      persist(state);
       input.value = "";
       if (render()) {
         result.tabIndex = -1;
@@ -211,8 +209,7 @@
     return Math.round(12742 * Math.asin(Math.sqrt(clamp(haversine, 0, 1))));
   }
 
-  function setupMap(puzzle) {
-    const section = document.getElementById("where");
+  function setupMap(section, puzzle) {
     const form = section.querySelector("form");
     const map = section.querySelector("[data-map]");
     const pin = section.querySelector("[data-map-pin]");
@@ -222,7 +219,7 @@
     const yearLabel = form.querySelector("output");
     const submit = form.querySelector("button[type='submit']");
     const result = section.querySelector("[data-map-result]");
-    const state = stateFor("where", puzzle, { year: 1938, point: null, finished: false });
+    const state = stateFor(puzzle, { year: 1938, point: null, finished: false });
     year.max = Math.max(new Date().getFullYear(), puzzle.year);
     section.querySelector("[data-map-clue]").textContent = puzzle.clue;
     result.replaceChildren();
@@ -243,7 +240,7 @@
     const choosePoint = (lat, lon) => {
       if (state.finished) return;
       state.point = { lat: clamp(lat, -90, 90), lon: clamp(lon, -180, 180) };
-      persist();
+      persist(state);
       drawGuess();
     };
     map.onclick = (event) => {
@@ -276,13 +273,13 @@
     year.oninput = () => {
       state.year = Number(year.value);
       yearLabel.value = state.year;
-      persist();
+      persist(state);
     };
     form.onsubmit = (event) => {
       event.preventDefault();
       if (!state.point || state.finished) return;
       state.finished = true;
-      persist();
+      persist(state);
       render();
       result.tabIndex = -1;
       result.focus();
@@ -294,17 +291,16 @@
     const day = dayKey(new Date());
     if (day === activeDay) return;
     activeDay = day;
-    save = loadDay(day);
     dateLabel.dateTime = day;
     dateLabel.textContent = titleFormat.format(new Date(day));
-    for (const game of ["frame", "needle", "final"]) setupGuess(game, puzzleFor(game, day));
-    setupMap(puzzleFor("where", day));
+    const puzzle = puzzleFor(game, day);
+    if (game === "where") setupMap(gameBoard, puzzle);
+    else setupGuess(gameBoard, puzzle);
     gameBoard.hidden = false;
   }
 
   try {
     refresh();
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     addEventListener("focus", refresh);
     addEventListener("pageshow", refresh);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });

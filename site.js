@@ -1,4 +1,4 @@
-// EN Reference — small interactions. Every page still works as plain links and text without this file.
+// ENreference — small interactions. Every page still works as plain links and text without this file.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -75,56 +75,11 @@ document.addEventListener("click", (e) => {
 // Coming back with the browser's back button restores this page mid-wipe; clear it.
 addEventListener("pageshow", (e) => { if (e.persisted) wipe.classList.remove("is-covering"); });
 
-/* --------------------------------------------------------------------------
-   Departments — clicking a label opens the drawer and slides its panel
-   underneath that label. Without JS they're plain links into the feature.
-   -------------------------------------------------------------------------- */
-for (const depts of $$("[data-depts]")) {
-  const tabs = $$(".dept", depts);
-  const panels = tabs.map((t) => document.getElementById(t.dataset.panel));
-  const holder = depts.querySelector(".dept-panels");
-  const stacked = matchMedia("(max-width: 900px)");
-  let open = -1;
-
-  const place = () => {
-    if (open < 0) return;
-    if (stacked.matches) return holder.style.removeProperty("--x");
-    const row = depts.getBoundingClientRect();
-    const tab = tabs[open].getBoundingClientRect();
-    const room = row.width - holder.offsetWidth;
-    // Left-hand labels anchor the panel's left edge; right-hand ones its right edge.
-    const x = tab.left - row.left < row.width / 2 ? tab.left - row.left : tab.right - row.left - holder.offsetWidth;
-    holder.style.setProperty("--x", `${Math.max(0, Math.min(room, x))}px`);
-  };
-
-  const show = (i) => {
-    open = i;
-    tabs.forEach((t, n) => t.setAttribute("aria-expanded", n === i));
-    // Keep the last panel in place while the drawer closes so it doesn't collapse empty.
-    // Opening re-shows the panel from scratch so its game demo starts on beat one.
-    if (i >= 0) {
-      panels.forEach((p) => (p.hidden = true));
-      void holder.offsetWidth;
-      panels[i].hidden = false;
-    }
-    depts.classList.toggle("is-open", i >= 0);
-    place();
-  };
-
-  tabs.forEach((tab, i) => {
-    tab.setAttribute("role", "button");
-    tab.setAttribute("aria-expanded", "false");
-    tab.setAttribute("aria-controls", panels[i].id);
-    tab.addEventListener("click", (e) => {
-      e.preventDefault();
-      show(open === i ? -1 : i);
-    });
-  });
-  depts.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && open >= 0) { tabs[open].focus(); show(-1); }
-  });
-  $$("[data-close]", depts).forEach((b) => b.addEventListener("click", () => { tabs[open]?.focus(); show(-1); }));
-  addEventListener("resize", place);
+// Forward bookmarks for the games that used to live on the Games page.
+if (location.hash) {
+  const game = document.getElementById(location.hash.slice(1));
+  const link = game?.closest("[data-game-catalog]") && game.querySelector("a");
+  if (link) location.replace(link.href);
 }
 
 /* --------------------------------------------------------------------------
@@ -303,6 +258,7 @@ for (const game of $$("[data-roulette]")) {
     step();
   });
 
+  game.querySelector(".roulette").hidden = false;
   game.classList.add("roulette-ready");
   render(current);
 }
