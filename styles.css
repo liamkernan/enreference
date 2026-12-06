@@ -175,38 +175,18 @@ main { flex: 1; }
 
 .section { padding-block: max(32px, calc(46 * var(--px))) max(48px, calc(72 * var(--px))); }
 
-/* Calls to action keep the arrow motion in both highlight styles. */
 .cta {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: baseline;
   gap: 0.55em;
   padding: 0.06em 0.3em 0.06em 0.12em;
-  overflow: hidden;
   line-height: 1;
   transition: transform 0.15s;
 }
-.cta:not(.highlight-on-hover) {
-  background: var(--yellow);
-  color: var(--ink);
-}
-.cta:not(.highlight-on-hover)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--white);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.45s var(--ease);
-}
-.cta:hover::before, .cta:focus-visible::before { transform: scaleX(1); transform-origin: left; }
 .cta:active { transform: translateY(2px); }
 .cta-label { text-decoration: underline 1px; text-underline-offset: 0.12em; }
 .cta-arrow { display: inline-block; transition: transform 0.45s var(--ease); }
 .cta:hover .cta-arrow, .cta:focus-visible .cta-arrow { transform: rotate(45deg); }
-.highlight-on-hover:is(:hover, :focus-visible) { background-color: var(--yellow); color: var(--ink); }
 
 /* Bracketed toggle buttons (filters, view switch, bag) */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4em 1.1em; font-size: var(--size-label); }
@@ -243,8 +223,17 @@ main { flex: 1; }
 }
 .feature-links .u, .story-jumps .u, .home-games .u {
   padding: 0.06em 0.24em;
-  background-color: var(--yellow);
-  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .cta:hover,
+  .highlight-on-hover:hover,
+  .feature-links .u:hover,
+  .story-jumps .u:hover,
+  .home-games .u:hover {
+    background-color: var(--yellow);
+    color: var(--ink);
+  }
 }
 
 /* Photo: tilts toward the pointer, flips over on click */
