@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Goodest Soup — ENreference</title>
+  <meta name="description" content="Issue 002 of ENreference. On ramen, physical media, and the seemingly impossible task of bringing one's vision into existence.">
+  <meta name="theme-color" content="#1B31CC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Finish the page wipe started on the previous page (site.js) before first paint.
+    try {
+      const label = sessionStorage.getItem("wipe");
+      if (label) {
+        sessionStorage.removeItem("wipe");
+        document.documentElement.classList.add("arriving");
+        document.documentElement.style.setProperty("--wipe-label", JSON.stringify(label));
+      }
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <div class="progress" data-progress aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="logo" href="index.html" data-spin data-wipe="ENreference">ENreference</a>
+    <p class="meta">An open cultural index<br>Issue 002<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
+  </header>
+
+  <nav aria-label="Primary">
+    <ul class="nav">
+      <li><a href="index.html">Index</a></li>
+      <li><a href="archive.html">Archive</a></li>
+      <li><a href="play.html">Games</a></li>
+      <li><a href="los-angeles.html">Los Angeles</a></li>
+      <li><a href="new-york.html">New York</a></li>
+      <li><a href="newsletter.html">Newsletter</a></li>
+      <li><a href="merch.html">Merch</a></li>
+    </ul>
+  </nav>
+
+  <main class="issue-story">
+    <article>
+      <header class="story-opening">
+        <div class="story-heading">
+          <p class="story-kicker">Issue 002 <span aria-hidden="true">·</span> ENreference — Food &amp; Culture</p>
+          <h1>The Goodest Soup</h1>
+          <p class="story-subtitle">On ramen, physical media, and the seemingly impossible task of bringing one's vision into existence.</p>
+          <nav class="story-jumps" aria-label="In this story">
+            <a class="cta highlight-on-hover" href="#essay"><span aria-hidden="true">[↓]</span><span class="cta-label">Read the feature</span></a>
+            <a class="u" href="#inside-jerochan">Inside Jerochan <span aria-hidden="true">↓</span></a>
+            <a class="u" href="#making-art">Making art <span aria-hidden="true">↓</span></a>
+          </nav>
+        </div>
+        <figure class="story-cover">
+          <img src="images/issue-002/ramen.webp" alt="A white bowl of ramen with sliced meat and greens, with a small cat figurine behind it" width="640" height="960" fetchpriority="high">
+        </figure>
+      </header>
+
+      <div class="story-sheet">
+        <section class="story-section" id="essay" aria-labelledby="essay-title">
+          <h2 id="essay-title" class="story-kicker">The feature</h2>
+          <div class="story-spread">
+            <div class="story-copy">
+              <p class="story-lede">Nestled on the familiar corridor that is Penmar Ave, between the transit hubs of Lincoln and Venice Boulevard, sits what feels like the beginning of a new genre of restaurant. Jerochan, manned by Chef Cean Hayashi Geronimo, is converting ramen haters into devout apostles.</p>
+              <p>Cean helped launch the now-renowned RVR on Abbot Kinney alongside founder Travis Lett, co-founder of my personal Mecca, Gjelina. After two years at RVR, Cean has decided to put his all into the ramen game, serving the best broth I’ve had in my life out of his cottage.</p>
+            </div>
+            <figure class="story-figure">
+              <img src="images/issue-002/stockpot.webp" alt="Cean working over a steaming stockpot in the Jerochan kitchen" width="960" height="639" loading="lazy" decoding="async">
+              <figcaption>At the stove in Jerochan</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="story-section" id="inside-jerochan" aria-labelledby="inside-title">
+          <h2 id="inside-title" class="story-display">But the ramen is only half the story.</h2>
+          <div class="story-spread">
+            <div class="story-copy">
+              <p>Books, cassettes, records, and DVDs occupy nearly every wall, forming a physical archive of the things that have shaped Cean into the creative he is today. None of it is merely decorative. You're encouraged to pick things up, flip through pages, and interact with the objects that occupy his world. In an increasingly digital existence, there's something refreshing about being invited into someone else's collection of tangible things.</p>
+              <p>In between my hurried slurps of soup, I began speaking to Cean about where I am in my life with this creation of mine, Enreference. Most of my conversations seem to revolve around it at this point, but few have proven as revealing as the one I had with him.</p>
+              <p>We spoke about our shared love of all things analog, which quickly led to a conversation about his mentor and friend, Peter Sellars, and, more specifically, a lecture he gave at the University of Michigan’s Stamps School. It contained a passage that has since been burned into the whites of my eyes, influencing nearly every Enreference-related decision I've made since hearing it.</p>
+            </div>
+            <figure class="story-figure">
+              <img src="images/issue-002/dining-room.webp" alt="The Jerochan kitchen and diners seated next to shelves of books, records, and audio equipment" width="1179" height="786" loading="lazy" decoding="async">
+              <figcaption>Inside Jerochan</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="story-section" id="making-art" aria-labelledby="making-art-title">
+          <h2 id="making-art-title" class="story-display">His three steps to making art, <em>as I understood them</em></h2>
+          <ol class="artifact-timeline story-steps" role="list">
+            <li>Imagine the world you want to live in.</li>
+            <li>Create that world.</li>
+            <li>Live in that world.</li>
+          </ol>
+          <div class="story-copy">
+            <p>Three deceptively simple steps that seem to encapsulate the seemingly impossible task of bringing one's vision into existence.</p>
+            <p>Perhaps what makes Jerochan so special is that Cean has done exactly that. His restaurant is an extension of the world he wants to inhabit, and for the duration of a bowl of ramen, we're invited to inhabit it with him.</p>
+            <p>Between Jerochan and the New York City pop-up Some Guy’s House, we might be witnessing the emergence of a less formal approach to dining, one that prioritizes intimacy and conversation over the conventions of restaurant culture. We crave personal, human experiences, and Jerochan is a testament to that.</p>
+            <p>The physical media, Cean’s personality, and the tight quarters all come together to form the goodest soup.</p>
+          </div>
+          <div class="story-closing">
+            <figure class="story-figure">
+              <img src="images/issue-002/slicing.webp" alt="Cean slicing cooked meat on a wooden cutting board" width="640" height="960" loading="lazy" decoding="async">
+            </figure>
+            <figure class="story-figure">
+              <img src="images/issue-002/plating.webp" alt="Cean using chopsticks to arrange slices of meat in a bowl of ramen" width="640" height="960" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <div class="story-end">
+        <a class="u" href="archive.html" data-wipe="Archive"><span aria-hidden="true">[←]</span> Back to archive</a>
+        <a class="u" href="newsletter.html" data-wipe="Newsletter">Newsletter <span aria-hidden="true">[↗]</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <form class="signup" data-signup>
+        <label for="footer-email">Sign up for the newsletter</label>
+        <span class="signup-field">
+          <input id="footer-email" type="email" name="email" placeholder="example@email.com" autocomplete="email" required>
+          <button type="submit">Subscribe</button>
+        </span>
+      </form>
+      <ul class="social">
+        <li><a class="u" href="#">Instagram</a></li>
+        <li><a class="u" href="#">YouTube</a></li>
+        <li><a class="u" href="#">Spotify</a></li>
+      </ul>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 ENreference</span>
+      <a class="u" href="about.html">About</a>
+    </div>
+  </footer>
+</body>
+</html>

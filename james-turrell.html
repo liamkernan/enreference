@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>James Turrell: The Art of Seeing Nothing — ENreference</title>
+  <meta name="description" content="Issue 003 of ENreference. James Turrell, Roden Crater, and the art of seeing light.">
+  <meta name="theme-color" content="#1B31CC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Finish the page wipe started on the previous page (site.js) before first paint.
+    try {
+      const label = sessionStorage.getItem("wipe");
+      if (label) {
+        sessionStorage.removeItem("wipe");
+        document.documentElement.classList.add("arriving");
+        document.documentElement.style.setProperty("--wipe-label", JSON.stringify(label));
+      }
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <div class="progress" data-progress aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="logo" href="index.html" data-spin data-wipe="ENreference">ENreference</a>
+    <p class="meta">An open cultural index<br>Issue 003<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
+  </header>
+
+  <nav aria-label="Primary">
+    <ul class="nav">
+      <li><a href="index.html">Index</a></li>
+      <li><a href="archive.html">Archive</a></li>
+      <li><a href="play.html">Games</a></li>
+      <li><a href="los-angeles.html">Los Angeles</a></li>
+      <li><a href="new-york.html">New York</a></li>
+      <li><a href="newsletter.html">Newsletter</a></li>
+      <li><a href="merch.html">Merch</a></li>
+    </ul>
+  </nav>
+
+  <main class="issue-story">
+    <article>
+      <header class="story-opening">
+        <div class="story-heading">
+          <p class="story-kicker">Issue 003</p>
+          <h1>James Turrell<span class="visually-hidden">:</span> <em>The Art of Seeing Nothing</em></h1>
+          <p class="story-subtitle">On light, perception, and the curious business of making something out of nothing.</p>
+          <nav class="story-jumps" aria-label="In this story">
+            <a class="cta highlight-on-hover" href="#essay"><span aria-hidden="true">[↓]</span><span class="cta-label">Read the feature</span></a>
+            <a class="u" href="#exhibition">The exhibition <span aria-hidden="true">↓</span></a>
+            <a class="u" href="#timeline">Timeline</a>
+          </nav>
+        </div>
+        <figure class="story-cover story-figure">
+          <img src="images/issue-003/cover.webp" alt="An amber-lit tunnel frames a staircase rising toward an oval of blue sky at Roden Crater" width="1366" height="2048" fetchpriority="high">
+          <figcaption>East Portal, Roden Crater. Photo by Klaus Obermeyer.</figcaption>
+        </figure>
+      </header>
+
+      <div class="story-sheet">
+        <section class="story-section" id="essay" aria-labelledby="essay-title">
+          <h2 id="essay-title" class="story-kicker">The feature</h2>
+          <div class="story-spread">
+            <div class="story-copy">
+              <p class="story-lede">James Turrell has spent over six decades making art out of something we rarely think to look at: light itself.</p>
+              <p>Born in Los Angeles in 1943, Turrell became a defining figure of the Southern California Light and Space movement. Rather than painting landscapes or sculpting figures, he manipulates light to create environments that challenge our understanding of space. His work asks a deceptively simple question: are we seeing what’s actually there, or merely what our minds insist is there?</p>
+            </div>
+            <figure class="story-figure">
+              <img src="images/issue-003/immersive-light.webp" alt="Two visitors stand in a violet room before a broad field of blue light" width="1511" height="850" loading="lazy" decoding="async">
+              <figcaption><cite>Transcendent Light Experiences</cite>, Superblue Miami</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="story-section" id="roden-crater" aria-labelledby="crater-title">
+          <div class="story-spread">
+            <div>
+              <h2 id="crater-title" class="story-display">Roden Crater and the Skyspaces</h2>
+              <div class="story-copy">
+                <p>Perhaps his most ambitious undertaking is Roden Crater, a dormant volcanic cinder cone in Arizona that Turrell has spent decades transforming into an astronomical observatory and immersive artwork. Elsewhere, his celebrated Skyspaces frame the sky through carefully constructed openings, making something as ordinary as daylight feel almost extraterrestrial. His installations blur the boundaries between architecture, sculpture, and optical illusion. In Turrell’s world, even an empty room can become a rather extraordinary spectacle.</p>
+              </div>
+              <a class="story-link" href="https://rodencrater.com/about/">Explore Roden Crater <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="story-figure">
+              <img src="images/issue-003/skyspace.webp" alt="Visitors look up at a circle of sky framed by a pink-lit domed ceiling" width="1080" height="810" loading="lazy" decoding="async">
+              <figcaption><cite>As Seen Below</cite>, a Skyspace at ARoS in Aarhus</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="story-section" id="exhibition" aria-labelledby="exhibition-title">
+          <p class="story-kicker">Almine Rech · Tribeca, New York</p>
+          <div class="story-spread">
+            <div>
+              <h2 id="exhibition-title" class="story-display"><cite>Something Old, Something New, Something Borrowed, Something Blue</cite></h2>
+              <div class="story-copy">
+                <p>His latest New York exhibition opened November 12, 2026, at Almine Rech’s Tribeca gallery. Featuring more than fifteen works, including new Glassworks, a Shallow Space, and a Cross Corner installation, the exhibition continues his exploration of light as a physical presence. Now extended through March 6, 2027, it marks his first American exhibition with Almine Rech after more than three decades of collaboration. The experience promises something increasingly uncommon in New York: a compelling reason to stand still.</p>
+                <p>Ultimately, Turrell’s genius lies in making the act of seeing feel unfamiliar. His work offers no obvious narrative, recognizable subject, or conventional image to admire. Instead, he asks viewers to reconsider the very senses they depend upon to understand the world. In an age of relentless visual stimulation, perhaps the most radical thing an artist can do is make us pay attention to light.</p>
+              </div>
+              <a class="story-link" href="https://www.alminerech.com/exhibitions/12743-james-turrell-something-old-something-new-something-borrowed-something-blue">Exhibition details at Almine Rech <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="story-figure">
+              <img src="images/issue-003/circular-light.webp" alt="A circle of gold light glows against a dark wall and reflects faintly on the floor" width="969" height="1440" loading="lazy" decoding="async">
+              <figcaption>A circular light work by Turrell</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="story-section story-artifacts" id="timeline" aria-labelledby="timeline-title">
+          <p class="story-kicker">Timeline</p>
+          <h2 id="timeline-title" class="story-display">From Southern California to Tribeca</h2>
+          <ol class="artifact-timeline">
+            <li>
+              <time datetime="1960">1960s</time>
+              <h3>Light and Space</h3>
+              <p>Turrell begins working with light as his medium in Southern California.</p>
+            </li>
+            <li>
+              <time datetime="1977">1977</time>
+              <h3>Roden Crater</h3>
+              <p>Turrell acquires the Arizona cinder cone he will turn into an observatory.</p>
+              <a class="story-link" href="#roden-crater">On Roden Crater</a>
+            </li>
+            <li>
+              <time datetime="2026-11-12">Nov 12, 2026</time>
+              <h3>The Tribeca exhibition opens</h3>
+              <p>Almine Rech presents its first U.S. exhibition with Turrell.</p>
+              <a class="story-link" href="#exhibition">On the exhibition</a>
+            </li>
+            <li>
+              <time datetime="2027-03-06">Mar 6, 2027</time>
+              <h3>Final day in Tribeca</h3>
+              <p>The exhibition closes after an extension.</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="story-end">
+        <a class="u" href="archive.html" data-wipe="Archive"><span aria-hidden="true">[←]</span> Back to archive</a>
+        <a class="u" href="newsletter.html" data-wipe="Newsletter">Newsletter <span aria-hidden="true">[↗]</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <form class="signup" data-signup>
+        <label for="footer-email">Sign up for the newsletter</label>
+        <span class="signup-field">
+          <input id="footer-email" type="email" name="email" placeholder="example@email.com" autocomplete="email" required>
+          <button type="submit">Subscribe</button>
+        </span>
+      </form>
+      <ul class="social">
+        <li><a class="u" href="#">Instagram</a></li>
+        <li><a class="u" href="#">YouTube</a></li>
+        <li><a class="u" href="#">Spotify</a></li>
+      </ul>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 ENreference</span>
+      <a class="u" href="about.html">About</a>
+    </div>
+  </footer>
+</body>
+</html>

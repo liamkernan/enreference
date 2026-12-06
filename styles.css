@@ -282,7 +282,13 @@ main { flex: 1; }
 }
 .photo:hover .photo-hint, .photo:focus-visible .photo-hint { opacity: 1; transform: translateZ(1px); }
 
-/* Home game links */
+/* Home departments */
+.home-issues {
+  padding-block: max(22px, calc(31 * var(--px)));
+  border-top: var(--rule);
+}
+.home-issues .story-kicker { margin-bottom: 0.75rem; }
+
 .home-games {
   display: flex;
   flex-wrap: wrap;
@@ -816,7 +822,7 @@ main { flex: 1; }
 .story-artifacts .story-display { max-width: 23ch; }
 .artifact-timeline {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--timeline-columns, 4), minmax(0, 1fr));
   margin-top: 2rem;
   text-transform: none;
 }
@@ -835,6 +841,11 @@ main { flex: 1; }
 .artifact-timeline h3 { margin: 0.4rem 0; font: 1.2rem/1.2 Georgia, serif; }
 .artifact-timeline p { max-width: 27ch; font-size: 1rem; line-height: 1.4; }
 .artifact-timeline .story-link { display: inline-block; margin-top: 0.55rem; }
+.story-steps {
+  --timeline-columns: 3;
+  margin-bottom: clamp(24px, 4vw, 56px);
+  font: clamp(19px, 2vw, 27px)/1.25 Georgia, serif;
+}
 .story-figure figcaption {
   margin-top: 0.6rem;
   font-size: var(--size-small);
@@ -860,6 +871,7 @@ main { flex: 1; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 3vw, 36px);
 }
+.story-copy + .story-closing { margin-top: clamp(24px, 4vw, 56px); }
 .story-end {
   display: flex;
   flex-wrap: wrap;
@@ -882,8 +894,9 @@ main { flex: 1; }
   .home-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; }
   .game-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .issue { grid-template-columns: 4.5em minmax(0, 1fr) 1.5em; }
-  .issue .issue-title { display: none; }
+  .issues[data-view="list"] .issue { grid-template-columns: 4.5em minmax(0, 1fr) 1.5em; row-gap: 0.2em; }
+  .issues[data-view="list"] .issue-title { grid-column: 2; grid-row: 2; }
+  .issues[data-view="list"] .arrow { grid-column: 3; grid-row: 1; }
   .listing { grid-template-columns: 4.5em minmax(0, 1fr); row-gap: 0.15em; }
   .listing .where { grid-column: 2; color: var(--dim); }
   .listing .tag { display: none; }
