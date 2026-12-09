@@ -1,5 +1,6 @@
 // ENreference — small interactions. Every page still works as plain links and text without this file.
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const reduced = motion.matches;
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* --------------------------------------------------------------------------
@@ -80,6 +81,75 @@ if (location.hash) {
   const game = document.getElementById(location.hash.slice(1));
   const link = game?.closest("[data-game-catalog]") && game.querySelector("a");
   if (link) location.replace(link.href);
+}
+
+/* --------------------------------------------------------------------------
+   Home feature gallery
+   -------------------------------------------------------------------------- */
+const gallery = document.querySelector("[data-feature-gallery]");
+if (gallery) {
+  const stage = gallery.querySelector(".feature-stage");
+  const slides = $$(".feature", stage);
+  const controls = gallery.querySelector("[data-feature-controls]");
+  const toggle = controls.querySelector("[data-feature-toggle]");
+  const position = controls.querySelector("[data-feature-position]");
+  const status = gallery.querySelector("[data-feature-status]");
+  let current = 0;
+  let playing = !motion.matches;
+  let hovering = false;
+  let timer;
+
+  const show = (step) => {
+    const previous = slides[current];
+    previous.hidden = true;
+    previous.classList.remove("is-entering");
+    previous.querySelector("[data-flip]").setAttribute("aria-pressed", "false");
+
+    current = (current + step + slides.length) % slides.length;
+    const active = slides[current];
+    active.hidden = false;
+    active.classList.add("is-entering");
+    position.textContent = `${current + 1} / ${slides.length}`;
+  };
+
+  const schedule = () => {
+    clearTimeout(timer);
+    if (!playing || hovering || document.hidden) return;
+    timer = setTimeout(() => {
+      show(1);
+      schedule();
+    }, 7000);
+  };
+
+  const setPlaying = (enabled) => {
+    playing = enabled;
+    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", `${playing ? "Pause" : "Start"} automatic rotation`);
+    schedule();
+  };
+
+  for (const button of $$("[data-feature-step]", controls)) {
+    button.addEventListener("click", () => {
+      setPlaying(false);
+      show(Number(button.dataset.featureStep));
+      status.textContent = `${slides[current].querySelector(".title").textContent}. ${current + 1} of ${slides.length}.`;
+    });
+  }
+
+  toggle.addEventListener("click", () => setPlaying(!playing));
+  stage.addEventListener("focusin", () => setPlaying(false));
+  stage.addEventListener("pointerdown", () => setPlaying(false));
+  for (const event of ["pointerenter", "pointerleave"]) {
+    gallery.addEventListener(event, (e) => {
+      if (e.pointerType !== "mouse") return;
+      hovering = event === "pointerenter";
+      schedule();
+    });
+  }
+  document.addEventListener("visibilitychange", schedule);
+  motion.addEventListener("change", () => { if (motion.matches) setPlaying(false); });
+  controls.hidden = false;
+  setPlaying(playing);
 }
 
 /* --------------------------------------------------------------------------

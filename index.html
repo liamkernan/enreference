@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ENreference — An open cultural index</title>
-  <meta name="description" content="ENreference, an open cultural index. Issue 003: James Turrell, the art of seeing nothing.">
+  <meta name="description" content="ENreference, an open cultural index. Explore features on culture, food, and art.">
   <meta name="theme-color" content="#1B31CC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,14 +26,14 @@
 <body class="home">
   <header class="masthead">
     <a class="logo" href="index.html" data-spin data-wipe="ENreference">ENreference</a>
-    <p class="meta">An open cultural index<br>Issue 003<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
+    <p class="meta">An open cultural index<br><time data-clock datetime="2026-10-20T00:00">12:00 AM / Oct 20, 2026</time></p>
   </header>
 
   <nav aria-label="Primary">
     <ul class="nav">
-      <li><a href="index.html" aria-current="page">Index</a></li>
+      <li><a href="archive.html#issues">Index</a></li>
       <li><a href="archive.html">Archive</a></li>
-      <li><a href="play.html">Games</a></li>
+      <li><a href="play.html">Play</a></li>
       <li><a href="los-angeles.html">Los Angeles</a></li>
       <li><a href="new-york.html">New York</a></li>
       <li><a href="newsletter.html">Newsletter</a></li>
@@ -42,48 +42,80 @@
   </nav>
 
   <main>
-    <article class="feature">
-      <div class="feature-body">
-        <h1 class="title">James Turrell</h1>
-        <p class="sub">Iss. 003<span class="sep">|</span>The Art of Seeing Nothing</p>
-        <p class="dek">On light, perception, and the curious business of making something out of nothing.</p>
-        <div class="feature-links">
-          <a class="cta highlight-on-hover" href="james-turrell.html" data-wipe="James Turrell"><span aria-hidden="true">[<span class="cta-arrow">↗</span>]</span><span class="cta-label">Read the feature</span></a>
-          <a class="u" href="james-turrell.html#exhibition" data-wipe="James Turrell">The exhibition <span aria-hidden="true">↗</span></a>
-        </div>
+    <section class="feature-gallery" data-feature-gallery aria-labelledby="featured-title" aria-roledescription="carousel">
+      <h1 class="visually-hidden" id="featured-title">Featured issues</h1>
+      <div class="feature-stage">
+        <article class="feature" aria-labelledby="feature-cohen">
+          <button class="photo" type="button" data-flip aria-pressed="false" aria-label="Leonard Cohen photograph caption">
+            <span class="photo-card">
+              <img class="photo-front" src="images/issue-001/cover.webp" alt="Leonard Cohen in black robes against snowy mountains" width="1080" height="1350" fetchpriority="high">
+              <span class="photo-hint" aria-hidden="true">[↻] Flip</span>
+              <span class="photo-back">
+                <span>Fig. 01</span>
+                <strong>Leonard Cohen on the mountain.</strong>
+                <span>Iss. 001 — The Lovesick Monk</span>
+                <span aria-hidden="true">[↻] Flip back</span>
+              </span>
+            </span>
+          </button>
+          <div class="feature-body">
+            <h2 class="title" id="feature-cohen">Leonard Cohen</h2>
+            <p class="sub">Iss. 001<span class="sep" aria-hidden="true">|</span>The Lovesick Monk</p>
+            <p class="dek">Leonard Cohen spent five years in a Zen monastery trying to transcend earthly desire, only to discover that enlightenment was considerably easier to contemplate than a life without longing.</p>
+            <a class="cta" href="article.html" data-wipe="Leonard Cohen"><span aria-hidden="true">[<span class="cta-arrow">↗</span>]</span><span class="cta-label">Read the feature</span></a>
+          </div>
+        </article>
+
+        <article class="feature" aria-labelledby="feature-soup" hidden>
+          <button class="photo" type="button" data-flip aria-pressed="false" aria-label="The Goodest Soup photograph caption">
+            <span class="photo-card">
+              <img class="photo-front" src="images/issue-002/ramen.webp" alt="A white bowl of ramen with sliced meat and greens" width="640" height="960" decoding="async">
+              <span class="photo-hint" aria-hidden="true">[↻] Flip</span>
+              <span class="photo-back">
+                <span>Fig. 01</span>
+                <strong>A bowl of ramen at Jerochan.</strong>
+                <span>Iss. 002 — Food &amp; Culture</span>
+                <span aria-hidden="true">[↻] Flip back</span>
+              </span>
+            </span>
+          </button>
+          <div class="feature-body">
+            <h2 class="title" id="feature-soup">The Goodest Soup</h2>
+            <p class="sub">Iss. 002<span class="sep" aria-hidden="true">|</span>Food &amp; Culture</p>
+            <p class="dek">On ramen, physical media, and the seemingly impossible task of bringing one's vision into existence.</p>
+            <a class="cta" href="the-goodest-soup.html" data-wipe="The Goodest Soup"><span aria-hidden="true">[<span class="cta-arrow">↗</span>]</span><span class="cta-label">Read the feature</span></a>
+          </div>
+        </article>
+
+        <article class="feature" aria-labelledby="feature-turrell" hidden>
+          <button class="photo" type="button" data-flip aria-pressed="false" aria-label="Roden Crater photograph caption">
+            <span class="photo-card">
+              <img class="photo-front" src="images/issue-003/cover.webp" alt="An amber tunnel framing an oval of blue sky at Roden Crater" width="1366" height="2048" decoding="async">
+              <span class="photo-hint" aria-hidden="true">[↻] Flip</span>
+              <span class="photo-back">
+                <span>Fig. 01</span>
+                <strong>The East Portal, Roden Crater.</strong>
+                <span>Iss. 003 — The Art of Seeing Nothing</span>
+                <span aria-hidden="true">[↻] Flip back</span>
+              </span>
+            </span>
+          </button>
+          <div class="feature-body">
+            <h2 class="title" id="feature-turrell">James Turrell</h2>
+            <p class="sub">Iss. 003<span class="sep" aria-hidden="true">|</span>The Art of Seeing Nothing</p>
+            <p class="dek">On light, perception, and the curious business of making something out of nothing.</p>
+            <a class="cta" href="james-turrell.html" data-wipe="James Turrell"><span aria-hidden="true">[<span class="cta-arrow">↗</span>]</span><span class="cta-label">Read the feature</span></a>
+          </div>
+        </article>
       </div>
 
-      <button class="photo" type="button" data-flip aria-pressed="false" aria-label="Photo of the East Portal at Roden Crater. Flip for the caption.">
-        <span class="photo-card">
-          <img class="photo-front" src="images/issue-003/cover.webp" alt="" width="1366" height="2048" fetchpriority="high">
-          <span class="photo-hint">[↻] Flip</span>
-          <span class="photo-back">
-            <span>Fig. 01</span>
-            <strong>The East Portal, Roden Crater.</strong>
-            <span>Iss. 003 — The Art of Seeing Nothing</span>
-            <span>[↻] Flip back</span>
-          </span>
-        </span>
-      </button>
-
-    </article>
-
-    <section class="home-issues" aria-labelledby="previous-issues-title">
-      <h2 id="previous-issues-title" class="story-kicker">Previous issues</h2>
-      <ol class="issues" data-view="list" reversed>
-        <li class="issue">
-          <span>Iss. 002</span>
-          <span><a href="the-goodest-soup.html" data-wipe="The Goodest Soup">The Goodest Soup</a></span>
-          <span class="issue-title"><i>Food &amp; Culture</i></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </li>
-        <li class="issue">
-          <span>Iss. 001</span>
-          <span><a href="article.html" data-wipe="Leonard Cohen">Leonard Cohen</a></span>
-          <span class="issue-title"><i>The Lovesick Monk</i></span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </li>
-      </ol>
+      <div class="feature-controls" data-feature-controls role="group" aria-label="Gallery controls" hidden>
+        <button type="button" data-feature-step="-1" aria-label="Previous issue">[←]</button>
+        <span data-feature-position>1 / 3</span>
+        <button type="button" data-feature-step="1" aria-label="Next issue">[→]</button>
+        <button type="button" data-feature-toggle aria-label="Pause automatic rotation">Pause</button>
+      </div>
+      <p class="visually-hidden" data-feature-status role="status"></p>
     </section>
 
     <nav class="home-games" aria-label="Daily games">
@@ -103,16 +135,16 @@
           <button type="submit">Subscribe</button>
         </span>
       </form>
-      <ul class="social">
-        <li><a class="u" href="#">Instagram</a></li>
-        <li><a class="u" href="#">YouTube</a></li>
-        <li><a class="u" href="#">Spotify</a></li>
-      </ul>
+      <div class="footer-links">
+        <a class="u" href="about.html">About us</a>
+        <ul class="social">
+          <li><a class="u" href="#">Instagram</a></li>
+          <li><a class="u" href="#">YouTube</a></li>
+          <li><a class="u" href="#">Spotify</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-base">
-      <span>&copy; 2026 ENreference</span>
-      <a class="u" href="about.html">About</a>
-    </div>
+    <p class="footer-base">&copy; 2026 ENreference</p>
   </footer>
 </body>
 </html>
