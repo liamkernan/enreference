@@ -59,12 +59,7 @@ h1, h2, h3 { font-weight: 400; }
 ::selection { background: var(--yellow); color: var(--ink); }
 
 main { flex: 1; }
-.home {
-  --gutter: clamp(20px, 11.8vw, 226px);
-  --size-text: max(13px, calc(18 * var(--px)));
-  --size-label: max(14px, calc(20 * var(--px)));
-}
-.home main { flex: none; }
+.home main { flex: none; } /* the mockup's footer follows the department row directly */
 
 .visually-hidden {
   position: absolute;
@@ -147,7 +142,6 @@ main { flex: 1; }
   font-size: var(--size-label);
   line-height: 1.2;
 }
-.home .nav { justify-content: center; text-align: center; }
 .nav a { display: inline-flex; }
 .nav a::before, .nav a::after { transition: transform 0.35s var(--ease-out), color 0.2s; }
 .nav a::before { content: "["; }
@@ -205,51 +199,45 @@ main { flex: 1; }
 /* ==========================================================================
    Home — the feature
    ========================================================================== */
-.feature-gallery { padding-block: max(32px, calc(58 * var(--px))) 16px; }
+.feature-gallery { position: relative; }
 .feature-stage { display: grid; }
 .feature {
   display: grid;
   grid-area: 1 / 1;
-  grid-template-columns: clamp(180px, 17vw, 325px) minmax(0, 1fr);
   align-content: start;
-  align-items: start;
-  gap: clamp(16px, 1.25vw, 24px);
+  grid-template-columns: clamp(250px, 27vw, 390px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 72px);
+  padding-block: max(48px, calc(87 * var(--px))) max(32px, calc(44 * var(--px)));
 }
+
 .feature[hidden] { visibility: hidden; } /* keep the gallery height stable across issues */
 .feature.is-entering { animation: feature-in 0.3s ease-out; }
 @keyframes feature-in { from { opacity: 0; } }
-.feature-body { padding-top: 0.2rem; }
-.feature .title { font-size: clamp(27px, 2.2vw, 43px); }
+
+.feature .title { font-size: clamp(36px, 5.25vw, 96px); }
+.feature .sub { max-width: 44rem; }
 .feature .dek {
-  max-width: 33ch;
-  margin-block: 0.75em 1em;
-  line-height: 1.16;
+  max-width: 31em;
+  font-size: var(--size-label);
+  line-height: 1.35;
+  text-transform: none;
 }
-.feature-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-top: 5px;
-  font-size: var(--size-small);
-  font-variant-numeric: tabular-nums;
-}
-.feature-controls button { min-width: 32px; min-height: 32px; }
-.feature-controls [data-feature-toggle] { min-width: 5em; }
-.story-jumps {
+.feature-links, .story-jumps {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.8em 1.4em;
   margin-top: 1.4rem;
 }
-.story-jumps .u, .home-games .u {
+.feature-links .u, .story-jumps .u, .home-games .u {
   padding: 0.06em 0.24em;
 }
 
 @media (hover: hover) {
   .cta:hover,
   .highlight-on-hover:hover,
+  .feature-links .u:hover,
   .feature-controls button:hover,
   .story-jumps .u:hover,
   .home-games .u:hover {
@@ -258,12 +246,24 @@ main { flex: 1; }
   }
 }
 
+.feature-controls:not([hidden]) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--size-small);
+  font-variant-numeric: tabular-nums;
+}
+.feature-controls button { min-width: 32px; min-height: 32px; }
+
 /* Photo: tilts toward the pointer, flips over on click */
 .photo {
   display: block;
   grid-area: 1 / 1;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   perspective: 1400px;
   text-align: left;
 }
@@ -277,7 +277,7 @@ main { flex: 1; }
 }
 .photo[aria-pressed="true"] { --flip: 180deg; }
 .photo-front, .photo-back, .photo-hint { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.photo-front { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.photo-front { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo-back {
   position: absolute;
   inset: 0;
@@ -304,17 +304,16 @@ main { flex: 1; }
 }
 .photo:hover .photo-hint, .photo:focus-visible .photo-hint { opacity: 1; transform: translateZ(1px); }
 
+/* Home departments */
 .home-games {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  justify-items: center;
-  align-items: center;
-  gap: 1rem;
-  padding-block: max(18px, calc(30 * var(--px)));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-block: max(22px, calc(31 * var(--px)));
   border-top: var(--rule);
   font-size: var(--size-label);
   font-style: italic;
-  text-align: center;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
@@ -343,18 +342,6 @@ main { flex: 1; }
   color: var(--dim);
 }
 .social { display: flex; gap: 2em; }
-
-.home .footer { padding-block: 0 max(20px, calc(28 * var(--px))); }
-.home .footer-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  padding-block: 1em 3em;
-}
-.home .signup { width: min(100%, 27em); }
-.home .signup-field { width: 100%; }
-.home .footer-links { display: flex; align-items: flex-start; gap: clamp(28px, 8vw, 160px); }
-.home .social { flex-direction: column; gap: 1em; }
 
 .signup { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75em 1.25em; }
 .signup-field {
@@ -918,9 +905,9 @@ main { flex: 1; }
    ========================================================================== */
 @media (max-width: 900px) {
   body { line-height: 1.25; }
-  .home { --gutter: max(20px, 6vw); }
   .dek { max-width: 34em; }
 
+  .home-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; }
   .game-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .issues[data-view="list"] .issue { grid-template-columns: 4.5em minmax(0, 1fr) 1.5em; row-gap: 0.2em; }
@@ -934,11 +921,8 @@ main { flex: 1; }
 }
 
 @media (max-width: 690px) {
-  .story-opening, .story-spread { grid-template-columns: 1fr; row-gap: 26px; }
-  .feature { grid-template-columns: 1fr; row-gap: 20px; }
+  .feature, .story-opening, .story-spread { grid-template-columns: 1fr; row-gap: 26px; }
   .photo, .story-cover { grid-area: auto; max-width: 420px; }
-  .photo { justify-self: center; }
-  .home-games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-figure { max-width: 440px; }
   .artifact-timeline { grid-template-columns: 1fr; }
   .artifact-timeline li { padding: 0 0 1.4rem 1.3rem; border-top: 0; border-left: 1px solid var(--blue); }
@@ -950,7 +934,6 @@ main { flex: 1; }
   .masthead { flex-direction: column; align-items: flex-start; gap: 10px; }
   .meta { text-align: left; font-size: 12px; }
   .footer-row { flex-direction: column; align-items: flex-start; }
-  .home .footer-row { grid-template-columns: 1fr; padding-bottom: 1.5em; }
   .signup-field { width: 100%; }
   .story-closing { grid-template-columns: 1fr; gap: 1.25rem; }
 }

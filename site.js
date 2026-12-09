@@ -91,11 +91,9 @@ if (gallery) {
   const stage = gallery.querySelector(".feature-stage");
   const slides = $$(".feature", stage);
   const controls = gallery.querySelector("[data-feature-controls]");
-  const toggle = controls.querySelector("[data-feature-toggle]");
   const position = controls.querySelector("[data-feature-position]");
   const status = gallery.querySelector("[data-feature-status]");
   let current = 0;
-  let playing = !motion.matches;
   let hovering = false;
   let timer;
 
@@ -114,42 +112,37 @@ if (gallery) {
 
   const schedule = () => {
     clearTimeout(timer);
-    if (!playing || hovering || document.hidden) return;
+    if (motion.matches || hovering || document.hidden || stage.querySelector(":focus-visible")) return;
     timer = setTimeout(() => {
       show(1);
       schedule();
     }, 7000);
   };
 
-  const setPlaying = (enabled) => {
-    playing = enabled;
-    toggle.textContent = playing ? "Pause" : "Play";
-    toggle.setAttribute("aria-label", `${playing ? "Pause" : "Start"} automatic rotation`);
-    schedule();
-  };
-
   for (const button of $$("[data-feature-step]", controls)) {
     button.addEventListener("click", () => {
-      setPlaying(false);
       show(Number(button.dataset.featureStep));
       status.textContent = `${slides[current].querySelector(".title").textContent}. ${current + 1} of ${slides.length}.`;
-    });
-  }
-
-  toggle.addEventListener("click", () => setPlaying(!playing));
-  stage.addEventListener("focusin", () => setPlaying(false));
-  stage.addEventListener("pointerdown", () => setPlaying(false));
-  for (const event of ["pointerenter", "pointerleave"]) {
-    gallery.addEventListener(event, (e) => {
-      if (e.pointerType !== "mouse") return;
-      hovering = event === "pointerenter";
       schedule();
     });
   }
+
+  const handleHover = (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovering = event.type === "pointerenter";
+    schedule();
+  };
+  for (const target of $$("a, button", stage)) {
+    target.addEventListener("pointerenter", handleHover);
+    target.addEventListener("pointerleave", handleHover);
+  }
+  stage.addEventListener("focusin", schedule);
+  stage.addEventListener("focusout", () => requestAnimationFrame(schedule));
+  stage.addEventListener("pointerdown", schedule);
   document.addEventListener("visibilitychange", schedule);
-  motion.addEventListener("change", () => { if (motion.matches) setPlaying(false); });
+  motion.addEventListener("change", schedule);
   controls.hidden = false;
-  setPlaying(playing);
+  schedule();
 }
 
 /* --------------------------------------------------------------------------
