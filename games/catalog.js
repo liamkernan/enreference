@@ -10,7 +10,7 @@ const puzzleCatalog = {
         "image": "images/cohen.jpg",
         "focus": [48, 79],
         "descriptions": ["A sliver of a shoe beneath black cloth.", "A sneaker under the hem of a dark robe.", "Dark robes and sneakers on a rock.", "A robed figure outdoors against snowy mountains.", "A Canadian poet and musician stands in monastic robes among snowy mountains."],
-        "detail": "Leonard Cohen in his Mount Baldy years, the subject of Issue 002.",
+        "detail": "Leonard Cohen in his Mount Baldy years, the subject of Issue 001.",
         "source": "article.html#artifacts"
       },
       {
